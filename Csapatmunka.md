@@ -1,0 +1,48 @@
+# Csapatmunka
+
+A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszont az egyes fázisoknál többször el kellett térnünk a tervezettől, hogy időben elkészüljenek a részfeladatok, ami az arányok eloszlásán is meglátszik.
+
+## Belcsik Bence (X %)
+1. fázis: Funkcionális követelmények elkészítése
+2. fázis: Beparse-olt adatok JSON fájlba írása
+3. fázis: -
+
+## Bősz Norbert (X %)
+1. fázis: Architektúra tervek elkészítése
+2. fázis: Képgenerálás lehetőségeinek megvizsgálása
+3. fázis: 
+    - Backend készítése
+        - Adatbázis készítés
+        - Végpontok elkészítése
+        - Servicek készítése
+        - Spring Security bekötése (bejelentkezés, regisztráció, JWT token, refresh token, HTTPS stb)
+
+## Rezsek Máté (X %)
+1. fázis: Tesztelési tervek elkészítése
+2. fázis: -
+3. fázis: 
+    - Frontend készítése 
+        - Projekt inicializálása, váz összerakása
+        - Service-k legenerálása OpenAPI dokumentcióból
+        - Bejelentkezés és regiszráció képernyő
+        - Többi képernyő logikájának bekötése
+    - Parser backenden való lefuttatásának utánanézés és megcsinálása
+    - Docker container-ek készítése
+    - SonarCloud bekötése és GitHub Actionsbe felvétele
+
+## Stuksza Gábor (X %)
+1. fázis: Architektúra tervek elkészítése
+2. fázis: Natív C++ parser megírása
+3. fázis: 
+    - Backend készítése
+        - Parser backenden való lefuttatásának utánanézés
+        - Natív parser bekötése
+        - Generált .json fájl beolvasása és adatbázisban való eltárolása
+        - Generált képek konvertálása .gif formátumba
+
+## Zundel Rudolf (X %)
+1. fázis: Biztonsági követelmények és célok elkészítése
+2. fázis: -
+3. fázis: 
+    - Frontend készítése
+        - Képernyők felületének elkészítése logika nélkül 
