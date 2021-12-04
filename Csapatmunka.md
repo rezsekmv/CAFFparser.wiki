@@ -2,11 +2,6 @@
 
 A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszont az egyes fázisoknál többször el kellett térnünk a tervezettől, hogy időben elkészüljenek a részfeladatok, ami az arányok eloszlásán is meglátszik.
 
-## Belcsik Bence (14%)
-1. fázis: Funkcionális követelmények elkészítése
-2. fázis: Beparse-olt adatok JSON fájlba írása
-3. fázis: -
-
 ## Bősz Norbert (24%)
 1. fázis: Architektúra tervek elkészítése
 2. fázis: Képgenerálás lehetőségeinek megvizsgálása
@@ -41,6 +36,11 @@ A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszo
         - Parser backenden való lefuttatásának utánanézés és natív parser bekötése
         - Generált .json fájl beolvasása és adatbázisban való eltárolása
         - Generált képek konvertálása .gif formátumba
+
+## Belcsik Bence (14%)
+1. fázis: Funkcionális követelmények elkészítése
+2. fázis: Beparse-olt adatok JSON fájlba írása
+3. fázis: -
 
 ## Zundel Rudolf (14%)
 1. fázis: Biztonsági követelmények és célok elkészítése
