@@ -17,6 +17,7 @@ A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszo
         - Service-ek és logika elkészítése
         - Spring Security bekötése (bejelentkezés, regisztráció, JWT token, refresh token, HTTPS stb.)
         - SonarCloud ellenőrzésnek megfelelő kód írása
+        - Kapcsolódó eszközök bekötése és elkészítése (OpenAPI, Postman collection)
     - Felhasználói felület terveinek elkészítése
 
 ## Rezsek Máté (24%)
