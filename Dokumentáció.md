@@ -30,13 +30,27 @@ Az előbb leírt táblához szorosan kapcsolódik a `COMMENT` tábla, ebben tár
 
 ![DB UML Diagram](https://github.com/kulcsii/CAFFparser/blob/main/images/db.uml.svg)
 
-### Autentikáció
+### Biztonság
 
-Kiemelendő az alkalmazás felhasználókezelése. Ehhez a mai használt legelterjedtebb és legmodernebb technológiát, a JWT token alapú azonosítást használtuk, kiegészítve a rendkívül hasznos biztonsági funkcióval, az access token melletti refresh tokennel.
+#### Autentikáció
+
+Kiemelendő az alkalmazás felhasználókezelése. A bejelentkezés felhasználónévvel és jelszóval történik, a sikeres bejelentkezés megerősítéséhez pedig a ma használt legelterjedtebb és legmodernebb technológiát, a JWT token alapú azonosítást használtuk, kiegészítve a rendkívül hasznos biztonsági funkcióval, az access token melletti refresh tokennel.
 
 Az autentikáció során a felhasználó Bearer tokent használunk, azaz a request Authorization headerjében küldjük az azonosítást szolgáló tokent. Az access token élettartama szándékosan lehet rövid, hiszen a refresh tokennel kiegészülve hosszabban is bejelentkezve maradhatunk, úgy, hogy az adataink biztonságban vannak. Az access tokenben egyelőre csak a felhasználó nicknevét és jogosultságait tároljuk, ám ez tetszés szerint bővíthető.
 
 A lehető legjobb biztonság érdekében a Spring Securityt használtuk, ezt írtuk át úgy, hogy a saját adatbázisunkat használja. Az ehhez kapcsolódó osztályok a projekt `security` mappájában vannak, illetve a `SecurityConfig` osztályban.
+
+#### Autorizáció
+
+Az alkalmazás teljesíti azt az elvárást, miszerint bizonyos felhasználók adminisztrátori jogkörrel kell rendelkezzenek. Minden általános jogkörű felhasználó csak a saját adatait módosíthatja, a saját nevében tölthet fel képet vagy szólhat hozzá a képekhez, illetve törölheti ezeket, ám az adminisztrátor képes arra, hogy bárki más adatait módosítsa, képeit vagy hozzászólásait törölje, sőt, a hozzászólásokba még bele is szerkeszthet. További előnye az adminisztrátoroknak, hogy rájuk nem vonatkozik a képenkénti maximum 1 hozzászólás.
+
+További funkció lehet, hogy az adminisztrátor képes más felhasználók előléptetésére, akár adminisztrátorrá, akár moderátorrá. Újabb funkció lehet a moderátori rang jogkörének meghatározása, így lehetnének felhasználók, akik bár nem nyúlhatnak bele más felhasználók adataiba és feltöltéseibe, de törölhetnék a nem odaillő kommenteket. Ehhez kapcsolódhat egy tiltási lehetőség, amolyan 1. szint alatti szint, a tiltott felhasználók nézegethetik a galériát, de nem tölthetnek fel saját képet és nem szólhatnak hozzá egyik képhez sem.
+
+Az alkalmazás készítése során a fent leírt részletek teljesítésekor kiemelt figyelemmel jártunk el, az üzleti logikában szerveroldalon is validálunk minden kérést, így nem történhet meg az, hogy felhasználói felületi validáció ellenére valamilyen rosszakarú kikerüli a frontendet.
+
+#### Megbízhatóság
+
+A jelszavakat a korábban említett módon természetesen hashelve tároljuk az adatbázisban, így az üzemeltetők se látják azokat, és a jelszavak ellopása lehetetlen. Az adatfolyamot TLS segítségével titkosítottuk. Ezenfe a szerver képes HTTPS biztosítására, self-signed certificationnel. Az autentikációhoz használt tokeneket a session storage-ban, illetve a local storage-ban tároljuk, nem cookie-ként.
 
 ## Natív parser
 
