@@ -50,6 +50,10 @@ Az alkalmazás készítése során a fent leírt részletek teljesítésekor kie
 
 A jelszavakat a korábban említett módon természetesen hashelve tároljuk az adatbázisban, így az üzemeltetők se látják azokat, és a jelszavak ellopása lehetetlen. Az adatfolyamot TLS segítségével titkosítottuk. Ezenfe a szerver képes HTTPS biztosítására, self-signed certificationnel. Az autentikációhoz használt tokeneket a session storage-ban, illetve a local storage-ban tároljuk, nem cookie-ként.
 
+## Tesztelés
+
+// TODO
+
 ## Natív parser
 
 // TODO
