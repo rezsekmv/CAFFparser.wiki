@@ -7,7 +7,6 @@
    - [[Tesztelési tervek|4. Tesztelési tervek#Tesztelési tervek]]
 2. [[Dokumentáció|Dokumentáció#Dokumentáció]]
    - [[Szerver|Dokumentáció#Szerver]]
-   - [[Tesztelés|Dokumentáció#Tesztelés]]
    - [[Natív parser|Dokumentáció#Natív parser]]
    - [[Kliens|Dokumentáció#Kliens]]
 3. [[Csapatmunka összefoglalás|Csapatmunka#Csapatmunka]]
