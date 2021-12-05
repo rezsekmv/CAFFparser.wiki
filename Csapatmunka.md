@@ -13,7 +13,9 @@ A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszo
         - Spring Security bekötése (bejelentkezés, regisztráció, JWT token, refresh token, HTTPS stb.)
         - SonarCloud ellenőrzésnek megfelelő kód írása
         - Kapcsolódó eszközök bekötése és elkészítése (OpenAPI, Postman collection)
+        - Integrációs tesztek készítése
     - Felhasználói felület terveinek elkészítése
+    - Dokumentáció
 
 ## Rezsek Máté (24%)
 1. fázis: Tesztelési tervek elkészítése
@@ -36,6 +38,7 @@ A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszo
         - Parser backenden való lefuttatásának utánanézés és natív parser bekötése
         - Generált .json fájl beolvasása és adatbázisban való eltárolása
         - Generált képek konvertálása .gif formátumba
+    - Dokumentáció
 
 ## Belcsik Bence (14%)
 1. fázis: Funkcionális követelmények elkészítése
