@@ -98,4 +98,15 @@ A legnagyobb kihívást a parser beintegrálása okozta. Itt több megközelít�
 
 ## Kliens
 
-// TODO
+A kliens, azaz a frontend rész TypeScript nyelven íródott, React keretrendszert használva. A kód szervezésekor az ennek megfelelő konvenciókat követtük, a komponenseket a lehető legjobban elkülönítettük, a backendhez kapcsolódó service-eket külön könyvtárban helyeztük el.
+
+### Felhasználói felület
+
+A felhasználói felületről készült képernyőképek megtekinthetők az [`/images/ui`](https://github.com/kulcsii/CAFFparser/tree/main/images/ui) mappában.
+
+Az oldal kinézetének megalkotásakor törekedtünk a modern, letisztult kinézetre, így a világos és sötét szín mellett egy sötétebb vörös árnyalatot használtunk. Betűtípusunk egyszerű, jól olvasható. A fejlécen baloldalon logó látható, jobb oldalon az elérhető oldalak, ez folyamatosan a kijelentkezés, illetve bejelentkezés esetén a saját profilunk, annak híján pedig a bejelentkező felület, vagy a regisztrációs oldal. A lábléc illeszkedik a fejléc stílusához, ebben megjelenik csapatunk neve, és egy alkalmazásinformációra mutató link, ez a GitHub odlalunkra mutat.
+
+A felhasználó [bejelentkezés](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/1-login.png) híján a [regisztráció](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/8-register.png) és a belépés közül választhat. Bejelentkezést követően a [galéria](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/2-gallery.png) nézetre érkezünk, a bal felső sarokban található logóra kattintva mindig ide jutunk. A galériában egyszere 8 képet láthatunk táblázatos elrendezésben, a jobb alsó sarokban lapozhatunk az oldalak között. Képesek vagyunk készítőre és címre [szűrni](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/3-filter.png), minden karakter leütése után frissül az oldal. A galériában megjelenik a képek mellett 
+a hozzászólások száma, a kép címe és a feltöltő neve. Egerünket a képekre húzva animációt láthatunk, illetve kattintás után új oldalra jutunk, ahol láthatjuk a [kép részletes adatait](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/4-details.png). Ezen a felületen hozzá is szólhatunk a képhez, [általános felhasználóként](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/9-nonadmin.png) maximum egyszer, adminként akárhányszor. Saját hozzászólásunkat [szerkeszteni és törölni](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/5-editing.png) is tudjuk, az adminisztrátor bárkiét képes módosítani. Lehetőségünk van a kép letöltésére is akár a részletek oldalról, akár a [galériából](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/11-download.png).
+
+A galéria nézetből elnavigálhatunk a [saját profil](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/6-profile.png)unkra, itt látjuk a saját adatainkat. Az itt látható gombra kattintva egy [módosító oldalra](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/7-update.png) navigálunk, itt változtathatjuk meg a nevünket és az email címünket. A profil oldal alján található a [jelszó megváltoztatása](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/10-password.png) doboz, itt értelemszerűen új jelszót írhatunk be magunknak.
