@@ -20,6 +20,10 @@ Az előbb leírt táblához szorosan kapcsolódik a `COMMENT` tábla, ebben tár
 
 ![DB UML Diagram](https://github.com/kulcsii/CAFFparser/blob/main/images/db.uml.svg)
 
+### Autentikáció
+
+// TODO
+
 ### Üzleti logika
 
 // TODO
