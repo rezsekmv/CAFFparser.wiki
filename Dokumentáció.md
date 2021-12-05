@@ -12,7 +12,7 @@ Az alkalmazás szerver része a felhasználói felület nélkül is kipróbálha
 
 ### API dokumentáció
 
-A végpontok dokumentációja kétféleképpen készült el. A fejlesztés során aktívan használtuk az OpenAPI-t, így az ehhez tartozó Swagger UI kézenfekvő megoldás a végpontfunkciók ellenőrzésére. A Swagger felület az alkalmazás indítását követően az [`/api/public/swagger.html`](http://localhost:8080/api/public/swagger.html) címen érhető el.
+A végpontok dokumentációja kétféleképpen készült el. A fejlesztés során aktívan használtuk az OpenAPI-t, így az ehhez tartozó Swagger UI kézenfekvő megoldás a végpontfunkciók ellenőrzésére. A Swagger felület az alkalmazás indítását követően az [`/api/public/swagger.html`](http://localhost:8080/api/public/swagger.html) címen érhető el, de indítás nélkül is látható a projekt [`/images/swagger.pdf`](https://github.com/kulcsii/CAFFparser/blob/main/images/swagger.pdf) fájljában.
 
 A másik, részletesebb, példákkal illusztrált dokumentáció elérhető a [nyilvános Postman dokumentációban](https://documenter.getpostman.com/view/12230104/UVJhDaAC), de PDF formában megtalálható a projekt könyvtárában is, a gyökérmappában [`api-documentation.pdf`](https://github.com/kulcsii/CAFFparser/blob/main/api-documentation.pdf) néven. A fájl letöltést követően kereshető és másolható, így a parancssori példákat is kipróbálhatjuk.
 
@@ -49,6 +49,14 @@ Az alkalmazás készítése során a fent leírt részletek teljesítésekor kie
 ### Megbízhatóság
 
 A jelszavakat a korábban említett módon természetesen hashelve tároljuk az adatbázisban, így az üzemeltetők se látják azokat, és a jelszavak ellopása lehetetlen. Az adatfolyamot TLS segítségével titkosítottuk. Ezenfelül a szerver képes HTTPS biztosítására, self-signed certificationnel. Az autentikációhoz használt tokeneket a session storage-ban, illetve a local storage-ban tároljuk, nem cookie-ként.
+
+### Kódminőség
+
+A statikus kódelemzéshez SonarCloudot használtunk. Az első verzió kiadásakor 60 feletti code smellt talált a program, a duplikációval nem volt probléma. Ezt sikerült leszorítani mindössze egyetlen jelzésre (6 helyen), ám az alkalmazásunk struktúrája miatt ezt jobbnak láttuk benne hagyni. A bal oldali képen az első vizsgálat eredménye látszik, jobb oldalon pedig a beadott kód elemzése.
+
+![SonarCloud vizsgálat](https://github.com/kulcsii/CAFFparser/blob/main/images/sonarcloud.png)
+
+A jelzés szerint érdemes lett volna a NativeParserUtil osztályban található értékeket kivezetni konfiguráció fájlba, ám az osztály szándékosan nem alkalmazáskomponens, így képtelen a konfigurációból olvasni, továbbra is beégetett stringeket használtunk. Ami a biztonsággal kapcsolatos két jelzést illeti, az egyik a CSRF-fel kapcsolatos, mely a konfigurációban állítható, ám az if bracket ellenére is hibának jelezte a Sonar, a másik pedig a CORS beállításra egy hasonló, konfigurálható, kezelt eset. Mindkettőt elég biztonságosnak láttuk a kódban, így ezt is bennehagytuk.
 
 ## Tesztelés
 
