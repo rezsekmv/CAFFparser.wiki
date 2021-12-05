@@ -1,6 +1,6 @@
 # Home
 
-Üdvözlünk a Caff Browser repository wiki oldalán főoldalán! A következő oldalakra navigálhatsz:
+Üdvözlünk a Caff Browser wiki oldalán főoldalán! A következő oldalakra navigálhatsz:
 
 1. [[Tervezés|1. Bevezetés#Bevezetés]]
    - [[Bevezetés|1. Bevezetés#Bevezetés]]
