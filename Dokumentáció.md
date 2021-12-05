@@ -32,7 +32,7 @@ Az előbb leírt táblához szorosan kapcsolódik a `COMMENT` tábla, ebben tár
 
 ### Autentikáció
 
-Kiemelendő az applikáció felhasználókezelése. Ehhez a mai használt legelterjedtebb és legmodernebb technológiát, a JWT token alapú azonosítást használtuk, kiegészítve a rendkívül hasznos biztonsági funkcióval, az access token melletti refresh tokennel.
+Kiemelendő az alkalmazás felhasználókezelése. Ehhez a mai használt legelterjedtebb és legmodernebb technológiát, a JWT token alapú azonosítást használtuk, kiegészítve a rendkívül hasznos biztonsági funkcióval, az access token melletti refresh tokennel.
 
 Az autentikáció során a felhasználó Bearer tokent használunk, azaz a request Authorization headerjében küldjük az azonosítást szolgáló tokent. Az access token élettartama szándékosan lehet rövid, hiszen a refresh tokennel kiegészülve hosszabban is bejelentkezve maradhatunk, úgy, hogy az adataink biztonságban vannak. Az access tokenben egyelőre csak a felhasználó nicknevét és jogosultságait tároljuk, ám ez tetszés szerint bővíthető.
 
