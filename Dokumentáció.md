@@ -66,6 +66,10 @@ A tesztek az `src/java/test` mappában találhatók, a tesztekhez szükséges se
 
 Az összes teszt helyes lefutása megtekinthető az [`integration-tests.html`](https://github.com/kulcsii/CAFFparser/blob/main/images/integration-tests.html) fájlban.
 
+A tesztlefedettséget JaCoCo programmal mértük, a SonarCloudba bekötve kényelmes megoldásnak bizonyult. Célunk az volt, hogy az összes Controller minden metódusát lefedjük, illetve a Service-ek azon metódusait, melyekhez nem fűződik adminisztrátori jog. Ezt maradéktalanul el is értük, mindössze a refresh token végpont és az adminisztrátori validációkat hagytuk ki.
+
+![JaCoCo vizsgálat](https://github.com/kulcsii/CAFFparser/blob/main/images/jacoco.png)
+
 ## Natív parser
 
 A natív parsert teljesítménymegfontolásokból C++ nyelven készítettük el, melynek során nagy hangsúlyt fektettünk a C++ coding standard-ek betartására, a változók elnevezésére és a program struktúrájának kialakítására. A `.h` fájlok tartalmazzák a függvény szignatúrákat és a különböző, adatokat tároló osztályokat (pl.: `ciff` és `caff` osztály, amelyben a technikai adatokat tároljuk), a `.cpp` fájlok pedig magát az implementációt. A program két bementet vár:
