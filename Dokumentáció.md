@@ -6,6 +6,10 @@ Az alkalmazás készítése három jól elválasztható részre bomlott. A webal
 
 ## Backend dokumentáció
 
+Ahogy a bevezetőben elhangzott, a backend Java nyelven készült, Spring használatával. A kód az ennek megfelelő konvenciókat követve szervezett, nagy hangsúlyt fektetve a megszokott projektstruktúra megtartására és a clean code alapelvek betartására. A publikus függvényekhez Javadoc készült a könnyebb érthetőség érdekében, a végpontokat pedig a megfelelő OpenAPI annotációkkal láttuk el.
+
+Az alkalmazás szerver része a felhasználói felület nélkül is kipróbálható, a gyökérmappában található [`caffbrowser.postman_collection.json`](https://github.com/kulcsii/CAFFparser/blob/main/caffbrowser.postman_collection.json) fájlt importálhatjuk Postmanbe, melyben minden beállítás alapértelmezetten rendelkezésünkre áll. Az alkalmazás indítását és a `login` végpont meghívását követően minden funkciót kipróbálhatunk, a bejelentkezett felhasználónk ugyanis adminisztrátori jogosultságokkal bír.
+
 ### Adatbázis
 
 Az adatok tárolására MySQL adatbázist használtunk, az adatok struktúráját az alfejezet végén látható ábra mutatja.
