@@ -38,6 +38,7 @@ A félév során igyekeztünk a feladatokat egyenlő arányban felosztani, viszo
         - Parser backenden való lefuttatásának utánanézés és natív parser bekötése
         - Generált .json fájl beolvasása és adatbázisban való eltárolása
         - Generált képek konvertálása .gif formátumba
+    - Tesztlefedettség-vizsgálat
     - Dokumentáció
 
 ## Belcsik Bence (14%)
