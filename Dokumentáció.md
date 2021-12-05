@@ -56,7 +56,29 @@ A jelszavakat a korábban említett módon természetesen hashelve tároljuk az 
 
 ## Natív parser
 
-// TODO
+A natív parsert teljesítménymegfontolásokból C++ nyelven készítettük el, melynek során nagy hangsúlyt fektettünk a C++ coding standard-ek betartására, a változók elnevezésére és a program struktúrájának kialakítására. A `.h` fájlok tartalmazzák a függvény szignatúrákat és a különböző, adatokat tároló osztályokat (pl.: `ciff` és `caff` osztály, amelyben a technikai adatokat tároljuk), a `.cpp` fájlok pedig magát az implementációt. A program két bementet vár:
+1. Egy útvonalat, amely megadja, hogy az input kép hol található.
+2. Egy fájlnevet, amely megadja az input kép nevét (kizárólag a nevét várja, így a `3.caff` fájlnál elég `3`-at megadni argumentumként).
+
+A változók típusát a leíró "szabvány"-nak megfelelően alakítottuk ki, ezáltal különböztethetünk meg 1, 2 és 8 bájtos típusokat is. Azért, hogy a különböző platformoknál ne legyenek eltérések, ezért az egyszerű `int` típus helyett `uint8`, `uint16` és `uint64` típusokat használtunk, így ezek méretét nem befolyásolja, hogy mondjuk 32 vagy 64 bites rendszeren futtatjuk. A program a teljes fájlt beolvassa egy bufferként, amit lépésről-lépésre dolgoz fel a parseolás során. A bemenetek bufferből való beolvasására egy `parse_int_byte` segédfüggvényt alkalmazunk. Ha a feldolgozandó fájl minden szempontból helyes, akkor az RGB pixel információkból `.ppm` kimeneti képeket generálunk, míg a metaadatokat egy `.json` fájlba sorosítjuk.
+
+### Hibakezelés
+
+A natív parser fejlesztése során ügyeltünk arra, hogy kezeljük a felmerülő hibákat. Ezek közül kiemelendő két eset:
+- *A fájl nem található vagy nem megnyitható:* Ha a hivatkozott input/output fájlok megnyitása során bármilyen probléma történik, akkor egy hibaüzenettel ellátott exception segítségével tájékoztatjuk a felhasználót és a folyamat megszakad.
+- *Invalid CAFF formátumú képet próbálnak feltölteni:* Nyilvánvalóan nem szeretnénk elfogadni olyan képeket, amik akár minimálisan is eltérnek a definiált "szabvány"-tól. Ez alatt gondolhatunk olyanra, hogy kimarad néhány kötelező header, vagy be tudjuk olvasni a létrehozó nevét, viszont a header, ami a hosszúságát tartalmazza nem egyezik stb. Az ilyen eseteknek kitüntetett figyelmet szenteltünk és megpróbáltuk a lehetséges problémákat minél nagyobb számban kezelni. Ha ilyen történik, akkor egy hibaüzenettel ellátott exception segítségével tájékoztatjuk a felhasználót és a folyamat megszakad. 
+
+### Memóriakezelés
+
+Mivel a parser C++ nyelven lett implementálva, így a memóriakezelésről is nekünk kell gondoskodnunk, azaz mi nekünk kell lefoglalni, valamit felszabadítani. A fejlesztés során ezeket a szempontokat is szem előtt tartottuk, így `delete` parancsok és desktruktorok segítségével felszabadítjuk a lefoglalt helyet használat után. Ennek ellenőrzése a Valgrind nevű dinamikus ellenőrzőt használtuk, amelyet a CLion segítségével futtattunk. Mivel a fejlesztés Windowson történt, így ahhoz, hogy ezt futtatni tudjuk, fel kellett vennünk egy WSL (Windows Subsystem for Linux) futtatót is.
+
+### Használati útmutató
+
+Amennyiben a natív parsert szeretnénk az elkészült weboldal nélkül kipróbálni, arra is lehetőségünk van. Ehhez készítettünk egy [használati útmutató](https://github.com/kulcsii/CAFFparser/tree/main/caff-browser-native-parser#readme)t, amely részletesen leírja annak használatát.
+
+### Natív parser integrálása a Spring backendbe
+
+A legnagyobb kihívást a parser beintegrálása okozta. Itt több megközelítéssel is próbálkozunk, többek között `Process`, `ProcessBuilder`, `JNI` (Java Native Interface), és `JNA` (Java Native Access) segítségével, viszont mindegyik működésre bírásánál akadtak problémák. A fő probléma az volt, hogy nem mindegyik csapattag gépén kaptunk hibaüzeneteket, aminek hiányába nem tudtuk debugolni, hogy mi lehet a probléma. Végül a `ProcessBuilder` segítségével oldottuk meg a feladatot, amely a generált `.exe` fájlt futtatva készíti el a kimeneti `.ppm` képeket. A `.ppm` fájlokból való `.gif` fájl generálást már Java kódból valósítottuk meg.
 
 ## Kliens
 
