@@ -110,3 +110,11 @@ A felhasználó [bejelentkezés](https://github.com/kulcsii/CAFFparser/blob/main
 a hozzászólások száma, a kép címe és a feltöltő neve. Egerünket a képekre húzva animációt láthatunk, illetve kattintás után új oldalra jutunk, ahol láthatjuk a [kép részletes adatait](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/4-details.png). Ezen a felületen hozzá is szólhatunk a képhez, [általános felhasználóként](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/9-nonadmin.png) maximum egyszer, adminként akárhányszor. Saját hozzászólásunkat [szerkeszteni és törölni](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/5-editing.png) is tudjuk, az adminisztrátor bárkiét képes módosítani. Lehetőségünk van a kép letöltésére is akár a részletek oldalról, akár a [galériából](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/11-download.png).
 
 A galéria nézetből elnavigálhatunk a [saját profil](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/6-profile.png)unkra, itt látjuk a saját adatainkat. Az itt látható gombra kattintva egy [módosító oldalra](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/7-update.png) navigálunk, itt változtathatjuk meg a nevünket és az email címünket. A profil oldal alján található a [jelszó megváltoztatása](https://github.com/kulcsii/CAFFparser/blob/main/images/ui/10-password.png) doboz, itt értelemszerűen új jelszót írhatunk be magunknak.
+
+### Service-ek és komponensek
+
+A backendre bekötött OpenAPI segítségével a frontenden a service-ek többsége generált volt, illetve valamennyi modellt is a struktúrát leíró JSON-ből generáltunk, ezeket az [`src/services/openapi`](https://github.com/kulcsii/CAFFparser/tree/main/caff-browser-frontend/src/services/openapi) mappában találjuk meg.
+
+Néhány service-t a különlegessége miatt saját kézzel kellett megírni, ilyen volt például a LoginService, vagy a TokenService. Utóbbi felelős a helyes autentikációért és autorizációért frontend oldalról, interceptort használva ellenőrizzük az access tokent, illetve annak lejárása esetén a refresh token segítségével megkísérelünk új access tokent kérni, ebből a folyamatból a felhasználó semmit nem vesz észre ennek az osztálynak köszönhetően.
+
+A komponenseket az alkalmazás nézeteinek feleltettük meg, illetve a gyakran előforduló elemeket természetesen külön komponensbe szerveztük.
