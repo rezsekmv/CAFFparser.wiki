@@ -60,7 +60,11 @@ A jelzés szerint érdemes lett volna a NativeParserUtil osztályban található
 
 ## Tesztelés
 
-// TODO
+A működés tesztelésekor a követelményekkel összhangban az integrációs tesztekre helyeztük a hangsúlyt. A projekt átfogó tesztelése remekül vizsgálja a kód viselkedését is, illetve az azon eszközölt változások után keletkező új hibák is hamar előkerülnek. A GitHubon beállítottuk, hogy minden egyes mainre való push, vagy mainbe történő pull request esetén fussanak le a tesztek, és csak sikeresség esetén kerülhessen be a kód a működő programba. A helyes dokumentáció érdekében a teszteket annotációkkal láttuk el, a tesztelési konvenciókat pedig az olvashatóság érdekében betartottuk.
+
+A tesztek az `src/java/test` mappában találhatók, a tesztekhez szükséges segédosztályok és konfigurációs osztályok az itt található `util` mappába kerültek. Az öt Controller minden metódusának helyes működését teszteltük, a hozzájuk tartozó gyakran előkerülő negatív ágakkal egyetemben. A sikeres tesztekhez kikapcsoltuk az autentikációhoz szükséges filtereket, illetve mockolni kellett az alkalmazás statikus osztályait, a ContextUtilt és a NativeParserUtilt.
+
+Az összes teszt helyes lefutása megtekinthető az [`integration-tests.html`](https://github.com/kulcsii/CAFFparser/blob/main/images/integration-tests.html) fájlban.
 
 ## Natív parser
 
