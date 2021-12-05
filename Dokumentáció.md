@@ -58,7 +58,7 @@ A statikus kódelemzéshez SonarCloudot használtunk. Az első verzió kiadásak
 
 A jelzés szerint érdemes lett volna a NativeParserUtil osztályban található értékeket kivezetni konfiguráció fájlba, ám az osztály szándékosan nem alkalmazáskomponens, így képtelen a konfigurációból olvasni, továbbra is beégetett stringeket használtunk. Ami a biztonsággal kapcsolatos két jelzést illeti, az egyik a CSRF-fel kapcsolatos, mely a konfigurációban állítható, ám az if bracket ellenére is hibának jelezte a Sonar, a másik pedig a CORS beállításra egy hasonló, konfigurálható, kezelt eset. Mindkettőt elég biztonságosnak láttuk a kódban, így ezt is bennehagytuk.
 
-## Tesztelés
+### Tesztelés
 
 A működés tesztelésekor a követelményekkel összhangban az integrációs tesztekre helyeztük a hangsúlyt. A projekt átfogó tesztelése remekül vizsgálja a kód viselkedését is, illetve az azon eszközölt változások után keletkező új hibák is hamar előkerülnek. A GitHubon beállítottuk, hogy minden egyes mainre való push, vagy mainbe történő pull request esetén fussanak le a tesztek, és csak sikeresség esetén kerülhessen be a kód a működő programba. A helyes dokumentáció érdekében a teszteket annotációkkal láttuk el, a tesztelési konvenciókat pedig az olvashatóság érdekében betartottuk.
 
