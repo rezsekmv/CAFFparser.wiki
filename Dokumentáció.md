@@ -12,7 +12,7 @@ Az alkalmazás szerver része a felhasználói felület nélkül is kipróbálha
 
 ### API dokumentáció
 
-A végpontok dokumentációja kétféleképpen készült el. A fejlesztés során aktívan használtuk az OpenAPI-t, így az ehhez tartozó Swagger UI kézenfekvő megoldás a végpontfunkciók ellenőrzésére. A Swagger felület az alkalmazás indítását követően az [`/api/public/swagger.html`](http://localhost:8080/api/public/swagger.html) címen érhető el, de indítás nélkül is látható a projekt [`/images/swagger.pdf`](https://github.com/kulcsii/CAFFparser/blob/main/images/swagger.pdf) fájljában.
+A végpontok dokumentációja kétféleképpen készült el. A fejlesztés során aktívan használtuk az OpenAPI-t, így az ehhez tartozó Swagger UI kézenfekvő megoldás a végpontfunkciók ellenőrzésére. A Swagger felület az alkalmazás indítását követően az [`/api/public/swagger.html`](http://localhost:8080/api/public/swagger.html) címen érhető el, de indítás nélkül is látható a projekt [`swagger.pdf`](https://github.com/kulcsii/CAFFparser/blob/main/images/swagger.pdf) fájljában.
 
 A másik, részletesebb, példákkal illusztrált dokumentáció elérhető a [nyilvános Postman dokumentációban](https://documenter.getpostman.com/view/12230104/UVJhDaAC), de PDF formában megtalálható a projekt könyvtárában is, a gyökérmappában [`api-documentation.pdf`](https://github.com/kulcsii/CAFFparser/blob/main/api-documentation.pdf) néven. A fájl letöltést követően kereshető és másolható, így a parancssori példákat is kipróbálhatjuk.
 
